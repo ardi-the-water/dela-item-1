@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گزارش استراتژیک بازار جلاتو پریمیوم ۲۰۲۶</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #fdfbf7;
+            color: #3d312a;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 190, 160, 0.3);
+        }
+        .luxury-gradient {
+            background: linear-gradient(135deg, #fdfbf7 0%, #f3ede4 100%);
+        }
+        .tab-active {
+            border-bottom: 3px solid #b49b7d;
+            color: #8c7355;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(140, 115, 85, 0.1);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Chosen Palette: Classic Vanilla & Luxury Gold (Warm Neutrals) -->
+    <!-- Application Structure Plan: 
+        1. Hero Section: Overview of global market value.
+        2. Economic Pulse: Interactive chart showing ingredient inflation vs market growth.
+        3. The Leaderboard: An interactive scoring matrix for the top 10 products with detailed pop-ups.
+        4. Trend Radar: Interactive cards for the 3 main consumer behavior shifts.
+        5. Menu Architecture: A searchable database for the 'Lists of 20' (Toppings, Sauces, Combos).
+        6. Future Insights: Analysis of emerging vs declining trends.
+        7. Iran Focus: Strategic recommendations for the Iranian market.
+        Chosen for high information density while maintaining ease of navigation for decision-makers.
+    -->
+    <!-- Visualization & Content Choices: 
+        - Bar Chart (Chart.js): Comparing ingredient cost spikes (Pistachio, Cocoa, etc.) - Goal: Contrast.
+        - Horizontal Bar (Chart.js): Top 10 Product Scores - Goal: Rank.
+        - Interactive Cards: For Consumer Trends - Goal: Explain Context.
+        - Searchable Tables: For the 20-item lists - Goal: Organize large data.
+        Confirming NO SVG/Mermaid used. Using Canvas for all charts.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="sticky top-0 z-50 glass-card px-6 py-4 flex justify-between items-center border-b">
+        <div class="text-xl font-bold text-amber-900">GELATO STRATEGY <span class="font-light">2026</span></div>
+        <div class="hidden md:flex gap-8 text-sm font-medium">
+            <a href="#market" class="hover:text-amber-700">بازار جهانی</a>
+            <a href="#trends" class="hover:text-amber-700">ترندهای مصرف‌کننده</a>
+            <a href="#leaderboard" class="hover:text-amber-700">رتبه‌بندی محصولات</a>
+            <a href="#menu" class="hover:text-amber-700">دیتابیس منو</a>
+            <a href="#future" class="hover:text-amber-700">آینده بازار</a>
+        </div>
+    </nav>
+
+    <header class="py-20 px-6 text-center luxury-gradient">
+        <h1 class="text-4xl md:text-6xl font-bold text-amber-900 mb-6">گزارش جامع بازار جلاتوی پریمیوم</h1>
+        <p class="max-w-3xl mx-auto text-lg text-amber-800 leading-relaxed">
+            تحلیل عمیق رفتار مصرف‌کننده، نوسانات زنجیره تأمین و مدل‌های تصمیم‌گیری چندمعیاره برای راه‌اندازی برندهای لوکس در سال ۲۰۲۶. این گزارش بر مبنای داده‌های واقعی مؤسسات Mintel، Tastewise و Euromonitor تدوین شده است.
+        </p>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- Market Intelligence Section -->
+        <section id="market" class="mb-24">
+            <div class="mb-10 border-r-4 border-amber-600 pr-6">
+                <h2 class="text-3xl font-bold text-amber-900 mb-4">هوش بازار و تحلیل اقتصادی</h2>
+                <p class="text-gray-600">این بخش به بررسی ارقام کلان صنعت جلاتو و چالش‌های زنجیره تأمین می‌پردازد. درک نوسانات قیمت مواد اولیه برای استراتژی قیمت‌گذاری حیاتی است.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="glass-card p-8 rounded-2xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-6 text-center">تورم مواد اولیه پریمیوم (۳ سال اخیر)</h3>
+                    <div class="chart-container">
+                        <canvas id="inflationChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="p-6 bg-white rounded-xl border border-amber-100 shadow-sm">
+                        <div class="text-4xl font-bold text-amber-700 mb-2">$35.82B</div>
+                        <div class="text-sm font-bold text-amber-900">ارزش بازار جهانی ۲۰۲۵</div>
+                        <p class="text-xs text-gray-500 mt-2">پیش‌بینی رشد تا ۶۹.۲۱ میلیارد دلار تا سال ۲۰۳۴ با CAGR ۷.۰۵٪.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-xl border border-amber-100 shadow-sm">
+                        <div class="text-4xl font-bold text-amber-700 mb-2">+262%</div>
+                        <div class="text-sm font-bold text-amber-900">رشد قیمت کاکائو</div>
+                        <p class="text-xs text-gray-500 mt-2">ناشی از بحران‌های اقلیمی که مدل "قیمت‌گذاری بر اساس ارزش" را الزامی می‌کند.</p>
+                    </div>
+                    <div class="p-6 bg-white rounded-xl border border-amber-100 shadow-sm">
+                        <div class="text-4xl font-bold text-amber-700 mb-2">77%</div>
+                        <div class="text-sm font-bold text-amber-900">تمایل به پرداخت بیشتر</div>
+                        <p class="text-xs text-gray-500 mt-2">مصرف‌کنندگانی که برای مواد اولیه طبیعی و ارگانیک مبالغ بالاتری می‌پردازند.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Consumer Trends Radar -->
+        <section id="trends" class="mb-24 bg-amber-50 rounded-3xl p-10">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-amber-900 mb-4">رادار ترندهای کلان ۲۰۲۶</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">تغییر پارادایم در رفتار مصرف‌کننده از "رفع گرسنگی" به سمت "فرار عاطفی هدفمند".</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-amber-400">
+                    <div class="text-3xl mb-4">🥗</div>
+                    <h3 class="text-xl font-bold mb-4">تنوع به‌جای افراط</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">جایگزینی رژیم‌های سخت‌گیرانه با DEI-ts. تمرکز بر فیبر به عنوان سپر تغذیه‌ای و استفاده از غلات باستانی در بافت جلاتو.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-amber-600">
+                    <div class="text-3xl mb-4">🕰️</div>
+                    <h3 class="text-xl font-bold mb-4">احیای گذشته (Retro)</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">بازگشت به طعم‌های نوستالژیک با تکنیک‌های نوین. ۵۴٪ مصرف‌کنندگان غذا را بخشی از هویت فردی خود می‌دانند.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-amber-800">
+                    <div class="text-3xl mb-4">👅</div>
+                    <h3 class="text-xl font-bold mb-4">انباشت حسی هدفمند</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تمرکز بر بافت‌های Crispy (+49%) و Gooey (+43%). تاثیر داروهای GLP-1 بر پورشن‌بندی کوچک اما فوق‌پریمیوم.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Product Leaderboard -->
+        <section id="leaderboard" class="mb-24">
+            <div class="mb-10 border-r-4 border-amber-600 pr-6 flex justify-between items-end">
+                <div>
+                    <h2 class="text-3xl font-bold text-amber-900 mb-4">رتبه‌بندی محصولات برتر (مدل وزنی)</h2>
+                    <p class="text-gray-600">۱۰ محصول برنده بر اساس ۱۳ معیار استراتژیک از جمله وایرال شدن، سودآوری و پتانسیل بازار ایران.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <div class="chart-container" style="height: 500px; max-height: 550px;">
+                        <canvas id="leaderboardChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-4 overflow-y-auto max-h-[550px] pr-2" id="productDetailContainer">
+                    <!-- Dynamic Product List -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Menu Database -->
+        <section id="menu" class="mb-24 bg-white rounded-3xl shadow-xl overflow-hidden border border-amber-100">
+            <div class="p-8 bg-amber-900 text-white flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <h2 class="text-2xl font-bold">دیتابیس استراتژیک منو</h2>
+                    <p class="text-amber-200 text-sm">جستجو در میان لیست‌های ۲۰گانه‌ی ترند جهانی</p>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="menuSearch" placeholder="جستجوی طعم یا ترکیب..." class="px-4 py-2 rounded-lg text-gray-800 text-sm outline-none focus:ring-2 focus:ring-amber-500">
+                    <select id="menuFilter" class="px-4 py-2 rounded-lg text-gray-800 text-sm outline-none">
+                        <option value="all">همه دسته‌ها</option>
+                        <option value="combos">۲۰ ترکیب ترند</option>
+                        <option value="toppings">۲۰ تاپینگ برتر</option>
+                        <option value="sauces">۲۰ سس برتر</option>
+                        <option value="seasonal">۲۰ محصول فصلی</option>
+                        <option value="iran">۲۰ فرصت بازار ایران</option>
+                    </select>
+                </div>
+            </div>
+            <div class="p-8">
+                <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Dynamic Menu Items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Future & Iran Strategy -->
+        <section id="future" class="mb-24 grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="p-10 rounded-3xl bg-red-50 border border-red-100">
+                <h3 class="text-2xl font-bold text-red-900 mb-6">محصولات رو به افول (خروج از منو)</h3>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500">✖</span>
+                        <div><strong>بستنی رولی تایلندی:</strong> فرآیند کند و بافت یخی غیرمطلوب.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500">✖</span>
+                        <div><strong>بستنی زغالی:</strong> نگرانی‌های بهداشتی و پایان جذابیت بصری.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500">✖</span>
+                        <div><strong>دسر نیتروژن مایع:</strong> نمایش بصری بدون ارزش افزوده طعمی و خطرات ایمنی.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-red-500">✖</span>
+                        <div><strong>طعم‌های نئونی مصنوعی:</strong> حرکت به سمت رنگ‌های پاستلی طبیعی.</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="p-10 rounded-3xl bg-green-50 border border-green-100">
+                <h3 class="text-2xl font-bold text-green-900 mb-6">فرصت‌های سفیدچاله (آینده)</h3>
+                <ul class="space-y-4 text-sm">
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500">✔</span>
+                        <div><strong>شیر ماکادمیا و بادام هندی:</strong> بهترین پایه وگان با بافت خامه ای.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500">✔</span>
+                        <div><strong>تخمیر دقیق (Precision Fermentation):</strong> لبنیات بدون نیاز به دام.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500">✔</span>
+                        <div><strong>آداپتو-جلاتوی گیاهی:</strong> جلاتو برای کاهش استرس و بهبود تمرکز.</div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="text-green-500">✔</span>
+                        <div><strong>اشتراک D2C پریمیوم:</strong> کلاب‌های اشتراک جلاتوی لیمیتد خانگی.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-amber-900 text-amber-100 py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-right">
+                <div class="text-2xl font-bold text-white mb-2">GELATO STRATEGY 2026</div>
+                <p class="text-sm opacity-75">طراحی شده برای مدیران برندهای لوکس و سرمایه‌گذاران صنعت غذا.</p>
+            </div>
+            <div class="flex gap-6">
+                <span class="text-xs bg-amber-800 px-3 py-1 rounded-full">داده‌محور</span>
+                <span class="text-xs bg-amber-800 px-3 py-1 rounded-full">استراتژیک</span>
+                <span class="text-xs bg-amber-800 px-3 py-1 rounded-full">نسل Z</span>
+            </div>
+        </div>
+        <div class="text-center mt-12 text-[10px] opacity-50">
+            بر اساس تحقیق جامع ترندهای جهانی و مدل امتیازدهی وزنی. تمام حقوق تحلیل متعلق به برند جلاتو پریمیوم شماست.
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { name: 'فواره کرم پسته لوکس', score: 92.2, category: 'فیلینگ تجربی', premium: 9.5, viral: 9.0, profit: 8.0, desc: 'فواره‌های روان کرم پسته سبز برای آغشته کردن قیف‌ها. نماد سخاوت برند.' },
+            { name: 'شکلات دبی با جلاتو', score: 91.8, category: 'دسر تلفیقی', premium: 9.5, viral: 10.0, profit: 8.5, desc: 'ترکیب پسته، رشته کنافه ترد و شکلات بلژیکی. ترند شماره یک تیک‌تاک.' },
+            { name: 'کروسان جلاتو سافت', score: 90.2, category: 'نان و دسر', premium: 8.5, viral: 9.5, profit: 8.0, desc: 'کروسان گرم فرانسوی پر شده با جلاتوی سافت سرو. تضاد دمایی جذاب.' },
+            { name: 'جلاتوی ۳ بعدی میوه‌ای', score: 87.6, category: 'Grab & Go', premium: 9.0, viral: 10.0, profit: 8.0, desc: 'قالب‌گیری مینیاتوری به شکل میوه‌های واقعی با مغز سوربتو.' },
+            { name: 'موچی جلاتو دست‌ساز', score: 87.0, category: 'دسر مدرن', premium: 8.8, viral: 8.5, profit: 9.0, desc: 'خمیر موچی ژاپنی بسیار نازک با مغز جلاتوی متراکم.' },
+            { name: 'چوروس گرم و جلاتو', score: 86.3, category: 'شیرینی تلفیقی', premium: 8.0, viral: 8.5, profit: 8.5, desc: 'چوروس اسپانیایی داغ دارچینی با جلاتوی وانیل ماداگاسکار.' },
+            { name: 'آفوگاتو شکلات بلژیکی', score: 85.9, category: 'نوشیدنی مکمل', premium: 9.0, viral: 8.0, profit: 9.0, desc: 'ریزش شکلات داغ فوق غلیظ روی جلاتوی خامه در حضور مشتری.' },
+            { name: 'بریوش جلاتو سیسیلی', score: 85.7, category: 'نان کلاسیک', premium: 9.5, viral: 8.0, profit: 8.5, desc: 'نان بریوش کره‌ای سیسیلی پر شده با دو اسکوپ جلاتو و خامه.' },
+            { name: 'کورتوش کالاچ مجارستانی', score: 84.6, category: 'نان و شیرینی', premium: 8.0, viral: 8.0, profit: 8.0, desc: 'کیک دودکشی داغ چرخان با مغز جلاتو و عسل.' },
+            { name: 'جلاتوی روغن زیتون و نمک', score: 82.4, category: 'دسر آوانگارد', premium: 10.0, viral: 7.5, profit: 9.0, desc: 'طعم لوکس و بالغانه با روغن زیتون بکر و نمک دریای مالدون.' }
+        ];
+
+        const menuData = {
+            combos: [
+                "کروسان گرم + سافت جلاتوی پسته", "کوکی شکلاتی + جلاتوی کارامل نمکی", "نان بریوش + جلاتوی فندق", "براونی داغ + جلاتوی خامه",
+                "خمیر موچی + جلاتوی ماچا", "تارت چیزکیک + جلاتوی تمشک", "دونات گرم + جلاتوی قهوه", "باقلوا پسته + جلاتوی زعفران",
+                "کوکی براونی + جلاتوی تابلرون", "نان کورتوش + جلاتوی سیب دارچین", "ماکارون توت‌فرنگی + جلاتوی لیمو", "تارت سیب + جلاتوی وانیل",
+                "وافل حبابی + جلاتوی کیندر", "بریوش نمکی + جلاتوی میسو", "کوکی کره بادام‌زمینی + جلاتوی موز", "بیسکویت لوتوس + جلاتوی لوتوس",
+                "کیک خیس + جلاتوی شاتوت", "کیک لیمویی + جلاتوی ریحان", "تارت پسته + جلاتوی شکلات دبی", "کرپ نوتلا + جلاتوی فندق برشته"
+            ],
+            toppings: [
+                "پسته سبز خرد شده آنتپ", "رشته کنافه طلایی کره‌ای", "پودر طلای ۲۴ عیار خوراکی", "خرده‌های بیسکویت لوتوس",
+                "لیمو خشک سیاه پودر شده", "مارشمالو مینی کاراملی", "تکه‌های براونی دست‌ساز", "تافی لانه زنبوری (Honeycomb)",
+                "توت‌فرنگی فریز درایر", "نمک دریای مالدون پولکی", "پرک بادام تست شده", "خمیر کوکی مینیاتوری",
+                "پودر ماچا تشریفاتی", "پرالین فندق پیدمونت", "اسمارتیز ام‌اندام اصل", "چیپس شکلات روبی",
+                "تکه‌های انبه استوایی", "گلبرگ رز صورتی ارگانیک", "کوکی اوریو خرد شده", "نارگیل برشته شده ورقه شده"
+            ],
+            sauces: [
+                "کرم پسته غلیظ روان", "سس نوتلا ایتالیایی", "سس شکلات تلخ بلژیکی ۷۰٪", "سس کارامل نمکی میسو",
+                "سس روان بادام‌زمینی", "کمپوت توت‌فرنگی وحشی", "مارمالاد ترش شاتوت", "ژله انبه و فلفل چیلی",
+                "سس کارامل سنتی خامه", "شیر عسلی غلیظ (Dulce de Leche)", "سس لیمو ترش یوزو", "سس عسل اسطوخودوس",
+                "ژله انجیر و رزماری", "سس زعفران و بهارنارنج", "سس شکلات فندقی تابلرون", "کرم سفید ماچا",
+                "سس انار ملس ارگانیک", "سس سیروپ خرما و ارده", "سس شکلات سفید و بلوبری", "سس اسپرسو دبل شات"
+            ],
+            seasonal: [
+                "بهار: جلاتو بهارنارنج و توت‌فرنگی", "بهار: ماچا و شکوفه گیلاس", "تابستان: سوربتو انبه و چیلی", "تابستان: جلاتو هندوانه و شکلات",
+                "تابستان: سوربتو تمشک و گریپ‌فروت", "پاییز: جلاتو کدو حلوایی و دارچین", "پاییز: جلاتو سیب و نان کورتوش", "پاییز: دسر شاه‌بلوط مونبلان",
+                "زمستان: آفوگاتو شکلات فوق غلیظ", "زمستان: جلاتو زنجبیل و پرتقال کاراملی", "زمستان: س'مورز و مارشمالو گریل", "زمستان: چای ماسالا هندی",
+                "نسخه محدود: جلاتو ترافل سیاه و عسل", "نسخه محدود: پسته سیسیلی دی برونته", "نسخه محدود: زعفران یلدا و طلا", "نسخه محدود: جلاتو هفت‌سین",
+                "نسخه محدود: آکاای برزیلی و ماکادمیا", "نسخه محدود: پنیر پارمیجانو و انجیر", "نسخه محدود: قهوه گیشا و کارامل", "نسخه محدود: سوربتو طالبی و بیدمشک"
+            ],
+            iran: [
+                "پسته رفسنجان و کنافه (طرح دبی)", "چوروس داغ و جلاتو زعفرانی", "کاتمر ترکیه‌ای و جلاتو سرشیر", "شیک پسته دبی و کادایف",
+                "جلاتو شاتوت ترش وحشی", "شیرپسته لوکس با جلاتوی پسته", "جلاتو خرما، ارده و گردو", "موچی نوتلا و پسته",
+                "سافت جلاتو در کروسان گرم", "جلاتو هل و گلاب و سرشیر محلی", "چیزکیک سان‌سباستین و وانیل", "سوربتو انار و گلپر",
+                "دشر کارول (لایه‌های میوه و جلاتو)", "کورتوش دارچینی و عسل", "براونی داغ و وانیل کلاسیک", "جلاتو چای ماسالا",
+                "آفوگاتو و کارامل لوتوس", "جلاتو ماچا و شکلات سفید", "فالوده شیرازی لوکس با بیدمشک", "بریوش جلاتو سیسیلی"
+            ]
+        };
+
+        // Inflation Chart
+        const ctxInf = document.getElementById('inflationChart').getContext('2d');
+        new Chart(ctxInf, {
+            type: 'bar',
+            data: {
+                labels: ['کاکائو', 'فندق', 'شکر', 'پسته', 'نیروی کار', 'انرژی'],
+                datasets: [{
+                    label: 'درصد افزایش قیمت (۲۰۲۳-۲۰۲۶)',
+                    data: [262, 56, 40, 20, 12, 9],
+                    backgroundColor: '#8c7355',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { grid: { display: false } }, y: { grid: { display: false } } }
+            }
+        });
+
+        // Leaderboard Chart
+        const ctxLead = document.getElementById('leaderboardChart').getContext('2d');
+        new Chart(ctxLead, {
+            type: 'bar',
+            data: {
+                labels: products.map(p => p.name),
+                datasets: [{
+                    label: 'امتیاز نهایی (از ۱۰۰)',
+                    data: products.map(p => p.score),
+                    backgroundColor: products.map((_, i) => i < 3 ? '#451a03' : '#b49b7d'),
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { max: 100 } }
+            }
+        });
+
+        // Populate Product Details
+        const detailContainer = document.getElementById('productDetailContainer');
+        products.forEach((p, index) => {
+            const div = document.createElement('div');
+            div.className = 'p-4 bg-white rounded-xl border border-amber-50 product-card cursor-pointer shadow-sm';
+            div.innerHTML = `
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-bold px-2 py-1 bg-amber-100 text-amber-800 rounded-full">${p.category}</span>
+                    <span class="text-lg font-bold text-amber-900">#${index + 1}</span>
+                </div>
+                <h4 class="font-bold text-amber-900 mb-1">${p.name}</h4>
+                <p class="text-xs text-gray-500 mb-3">${p.desc}</p>
+                <div class="grid grid-cols-3 gap-2 text-[10px] text-center">
+                    <div class="bg-gray-50 p-1 rounded">پریمیوم: ${p.premium}/۱۰</div>
+                    <div class="bg-gray-50 p-1 rounded">وایرال: ${p.viral}/۱۰</div>
+                    <div class="bg-gray-50 p-1 rounded">سودآوری: ${p.profit}/۱۰</div>
+                </div>
+            `;
+            detailContainer.appendChild(div);
+        });
+
+        // Menu Logic
+        const menuSearch = document.getElementById('menuSearch');
+        const menuFilter = document.getElementById('menuFilter');
+        const menuGrid = document.getElementById('menuGrid');
+
+        function renderMenu() {
+            menuGrid.innerHTML = '';
+            const filter = menuFilter.value;
+            const search = menuSearch.value.toLowerCase();
+
+            let itemsToDisplay = [];
+            if (filter === 'all') {
+                Object.values(menuData).forEach(list => itemsToDisplay.push(...list));
+            } else {
+                itemsToDisplay = menuData[filter];
+            }
+
+            const filteredItems = itemsToDisplay.filter(item => item.toLowerCase().includes(search));
+
+            filteredItems.slice(0, 40).forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'p-4 bg-amber-50 border border-amber-100 rounded-lg text-sm text-amber-900 hover:bg-amber-100 transition-colors';
+                div.textContent = item;
+                menuGrid.appendChild(div);
+            });
+        }
+
+        menuSearch.addEventListener('input', renderMenu);
+        menuFilter.addEventListener('change', renderMenu);
+        renderMenu();
+
+    </script>
+</body>
+</html>
